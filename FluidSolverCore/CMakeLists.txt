@@ -41,6 +41,7 @@ set(SOURCE_FILES
 	"include/domain/BoundaryData.h"
 	"include/domain/MarkerParticle.h"
 	"include/domain/Domain.h"
+	"include/domain/ILocatableFreeSurfaceBetweenCells.h"
 
 	"include/domain/PLIC/FluidInterface.h"
 
