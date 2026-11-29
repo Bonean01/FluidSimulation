@@ -281,3 +281,9 @@ std::pair<Vec2f, Vec2f> FluidInterface2D::getInterfaceIntersectionsWithCell(int 
 
 	return { A, B };
 }
+
+
+
+float FluidInterface2D::getInterpolationParameterBetween(const Vec2i& cellPos1, const Vec2i& cellPos2) const {
+	return 0.0f;
+}

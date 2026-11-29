@@ -7,6 +7,7 @@
 #include "math/dataStructures/Grid.h"
 #include "math/dataStructures/ScalarField.h"
 #include "domain/MarkerParticle.h"
+#include "domain/ILocatableFreeSurfaceBetweenCells.h"
 
 
 struct SurfaceData {
@@ -20,7 +21,7 @@ struct SurfaceData {
 
 
 // Implicitly defines a surface in the form f(x, y) = 0
-class LevelSet2D : public ScalarField2D {
+class LevelSet2D : public ScalarField2D, public ILocatableFreeSurfaceBetweenCells {
 public:
 	LevelSet2D(int width, int height) : ScalarField2D(width, height, 1), m_surfaceData(width, height, 1), m_auxScalarField(width, height, 1) {
 			m_container.reserve(m_cellCount * sizeof(QueueEntry));
@@ -31,6 +32,7 @@ public:
 	void update(const std::vector<MarkerParticle>& markerParticles, unsigned int depth);
 	
 	const Vec2f* getClosestSurfacePoint(int i, int j) const;
+	float getInterpolationParameterBetween(const Vec2i& cellPos1, const Vec2i& cellPos2) const override;
 
 
 private:

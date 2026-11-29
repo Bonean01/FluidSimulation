@@ -5,6 +5,8 @@
 #include "math/dataStructures/StaggeredVectorField.h"
 #include "math/dataStructures/ScalarField.h"
 
+#include "domain/ILocatableFreeSurfaceBetweenCells.h"
+
 
 struct InterfaceData {
     Vec2f normal;
@@ -12,7 +14,7 @@ struct InterfaceData {
 };
 
 
-class FluidInterface2D : public Grid2D<InterfaceData> {
+class FluidInterface2D : public Grid2D<InterfaceData>, public ILocatableFreeSurfaceBetweenCells {
 public:
     FluidInterface2D(int width, int height) 
         : Grid2D(width, height, 1.0f) {}
@@ -24,6 +26,9 @@ public:
     Vec2f sampleNormalBilinear(const Vec2f& position) const { return sampleNormalBilinear(position.x, position.y); }
     Vec2f sampleNormalBilinear(float x, float y) const;
     std::pair<Vec2f, Vec2f> getInterfaceIntersectionsWithCell(int i, int j) const;
+
+    float getInterpolationParameterBetween(const Vec2i& cellPos1, const Vec2i& cellPos2) const override;
+
 
 private:
     VectorComponent computeMajorAxisAt(int i, int j, const ScalarField2D& volumeFractionField) const;
