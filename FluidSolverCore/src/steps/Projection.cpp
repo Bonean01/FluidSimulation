@@ -72,7 +72,8 @@ float Projection::computePressureGradient(VectorComponent C, int i, int j, const
 	CellType cellType0 = domain.getCell(pos0).cellType;
 	CellType cellType1 = domain.getCell(pos1).cellType;
 
-	if (cellType0 == cellType1 || (cellType0 != Fluid && cellType1 != Fluid))
+	// FLUID XNOR FLUID
+	if ((cellType0 == Fluid) == (cellType1 == Fluid))
 		return Staggered::gradient(C, i, j, pressureField);
 
 	float t = freeSurface.getInterpolationParameterBetween(pos0, pos1);
