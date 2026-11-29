@@ -270,5 +270,7 @@ void LevelSet2D::calculateSDF(unsigned int depth) {
 
 
 float LevelSet2D::getInterpolationParameterBetween(const Vec2i& cellPos1, const Vec2i& cellPos2) const {
-    return 0.0f;
+    float a = getValue(cellPos1);
+    float b = getValue(cellPos2);
+    return a / (a - b);
 }

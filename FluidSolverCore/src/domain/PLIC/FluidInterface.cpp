@@ -285,5 +285,26 @@ std::pair<Vec2f, Vec2f> FluidInterface2D::getInterfaceIntersectionsWithCell(int 
 
 
 float FluidInterface2D::getInterpolationParameterBetween(const Vec2i& cellPos1, const Vec2i& cellPos2) const {
-	return 0.0f;
+	using enum VectorComponent;
+	
+	InterfaceData a = getValue(cellPos1);
+	InterfaceData b = getValue(cellPos2);
+
+	float yNormalA = a.normal.y != 0.0f ? a.normal.y : std::numeric_limits<float>::epsilon();
+	float slopeA = -a.normal.x / yNormalA;
+	float heightA = std::clamp(slopeA * 0.5f + a.intercept, 0.0f, 1.0f);
+
+	float yNormalB = -b.normal.y != 0.0f ? b.normal.y : std::numeric_limits<float>::epsilon();
+	float slopeB = b.normal.x / yNormalB;
+	float heightB = std::clamp(slopeB * 0.5f + b.intercept, 0.0f, 1.0f);
+
+	float slope = heightB - heightA;
+	float intercept = cellPos1.y - slope * cellPos1.x;
+
+	VectorComponent axis = cellPos1.x - cellPos2.x < cellPos1.y - cellPos2.y ? Y : X;
+	float intersection = axis == X
+		? (0.5f - intercept) / slope 
+		: slope * 0.5 + intercept;
+
+	return intersection - 0.5f;
 }
