@@ -294,8 +294,8 @@ float FluidInterface2D::getInterpolationParameterBetween(const Vec2i& cellPos1, 
 	float slopeA = -a.normal.x / yNormalA;
 	float heightA = std::clamp(slopeA * 0.5f + a.intercept, 0.0f, 1.0f);
 
-	float yNormalB = -b.normal.y != 0.0f ? b.normal.y : std::numeric_limits<float>::epsilon();
-	float slopeB = b.normal.x / yNormalB;
+	float yNormalB = b.normal.y != 0.0f ? b.normal.y : std::numeric_limits<float>::epsilon();
+	float slopeB = -b.normal.x / yNormalB;
 	float heightB = std::clamp(slopeB * 0.5f + b.intercept, 0.0f, 1.0f);
 
 	float slope = heightB - heightA;

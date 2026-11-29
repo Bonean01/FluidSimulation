@@ -33,6 +33,7 @@ public:
 	bool isFluidEdge(const VectorComponent& C, int i, int j) const;
 	bool isPointInsideSolidCell(const Vec2f&) const;
 
+	const CellData& getCell(Vec2i pos) const { return getCell(pos.x, pos.y); }
 	const CellData& getCell(int i, int j) const { return m_cellData.getValue(i, j); }
 	const BoundaryData& getBoundary(const VectorComponent& C, int i, int j) const { return m_boundaryData.getEdgeValue(C, i, j); }
 	void setCell(int i, int j, const CellConfig& config) { setCell(i, j, config.cellData, config.boundaryData); }

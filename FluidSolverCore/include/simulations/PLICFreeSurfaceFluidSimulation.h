@@ -64,10 +64,6 @@ private:
 		m_pressureSolver.solveJacobi(m_pressureField, m_velocityField, m_volumeFractionField, m_fluidInterface, m_domain, m_density, m_surfaceTensionCoefficient, timeStep, m_iterationCount);
 	}
 
-	//void project(float timeStep) override {
-	//	m_projection.execute(m_velocityField, m_pressureField, m_volumeFractionField, m_domain, m_density, timeStep);
-	//}
-
 	FluidInterface2D m_fluidInterface;
 	ScalarField2D m_volumeFractionField, m_surfaceCurvatureField;
 };
