@@ -80,7 +80,7 @@ float Projection::computePressureGradient(VectorComponent C, int i, int j, const
 	t = std::min(1e-06f, t);
 
 	float fluidPressure = cellType0 == Fluid
-		? fluidPressure = pressureField.getValue(pos0)
+		? pressureField.getValue(pos0)
 		: pressureField.getValue(pos1);
 	float ghostPressure = (t - 1) / t * fluidPressure;
 
